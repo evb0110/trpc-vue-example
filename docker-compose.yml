@@ -44,7 +44,7 @@ services:
     restart: unless-stopped
     healthcheck:
       # Busybox wget is available in alpine; curl may not be
-      test: ["CMD-SHELL", "wget -qO- http://localhost/nginx-health > /dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/nginx-health > /dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
